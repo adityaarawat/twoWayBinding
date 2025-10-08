@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-
+import Read from "./components/Read.jsx";
+import Create from "./components/Create";
+import { useState } from "react";
 const App=()=>{
   const [userProfiles,setUSerProfiles]=useState([
     {
@@ -16,23 +17,13 @@ const App=()=>{
     }
   ])
 
- const userData= userProfiles.map((user,id)=>{
-    return <li key={id}>
-       <span>{user.name}</span> | <small>{user.age}</small>
-    </li>
-  })
+
+
+
  return <>
- <h1>User RegisTration</h1>
-  <form >
-    <input type="text" placeholder="Username" />
-    <input type="text" placeholder="Age" />
-    <button>Click</button>
-  </form>
+  <Create userProfiles={userProfiles} setUSerProfiles={setUSerProfiles}/>
   <hr />
-  <h2>USer Data</h2>
-  <ol>
-   {userData}
-  </ol>
+ <Read userProfiles={userProfiles} setUSerProfiles={setUSerProfiles}/>
   </>
 }
 export default App;
